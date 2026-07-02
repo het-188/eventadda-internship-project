@@ -1,6 +1,6 @@
 # EventAdda — Modern Event Discovery & Ticket Booking Platform
 
-![EventAdda Banner](public/logo.png)
+<img src="public/logo.png" alt="EventAdda Banner" width="150" />
 
 > A production-grade frontend application built for seamless event discovery, interactive seat selection, and secure ticket booking. 
 
