@@ -1,0 +1,65 @@
+.checkout-page { padding: var(--space-7) 0 var(--space-10); }
+.checkout-header { margin: var(--space-5) 0 var(--space-7); }
+.checkout-header h1 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-4); }
+.checkout-steps { display: flex; align-items: center; gap: var(--space-3); }
+.step { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--color-text-muted); }
+.step.active { color: var(--color-primary); }
+.step.done { color: var(--color-success); }
+.step-line { flex: 0 0 40px; height: 1px; background: var(--color-border); }
+
+.checkout-layout { display: grid; grid-template-columns: 1fr 380px; gap: var(--space-8); align-items: flex-start; }
+.checkout-section { margin-bottom: var(--space-6); }
+.checkout-section-title { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-4); }
+.checkout-form { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+.pm-option {
+  display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary); transition: all var(--transition-fast);
+}
+.pm-option:hover { border-color: var(--color-border-hover); }
+.pm-option.selected { border-color: var(--color-primary); background: var(--color-primary-light); color: var(--color-primary); }
+
+.terms-checkbox {
+  display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--color-text-secondary); cursor: pointer;
+}
+.terms-checkbox input { margin-top: 2px; }
+.terms-checkbox a { color: var(--color-primary); }
+
+.order-summary {
+  position: sticky; top: calc(var(--navbar-height) + 24px);
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-4);
+}
+.order-summary h3 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.os-event { display: flex; gap: var(--space-3); }
+.os-image { width: 64px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; }
+.os-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.os-meta { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.os-details { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+.os-row { display: flex; justify-content: space-between; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.os-row span:last-child { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.os-discount span:last-child { color: var(--color-success); }
+.os-total { display: flex; justify-content: space-between; font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+
+.promo-section { display: flex; flex-direction: column; gap: var(--space-2); }
+.promo-input {
+  display: flex; align-items: center; gap: var(--space-2); padding: 6px 6px 6px 12px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+}
+.promo-input input { flex: 1; border: none; outline: none; font-size: var(--font-size-sm); background: transparent; }
+.promo-apply {
+  padding: 6px 12px; font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+  background: var(--color-bg); border-radius: var(--radius-sm); color: var(--color-primary);
+}
+.promo-apply:hover { background: var(--color-primary-light); }
+.promo-success { font-size: var(--font-size-xs); color: var(--color-success); }
+
+@media (max-width: 768px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .payment-methods { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+}

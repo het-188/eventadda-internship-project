@@ -1,0 +1,68 @@
+.event-card {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.event-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.event-card-image-link { display: block; text-decoration: none; }
+.event-card-image {
+  position: relative; aspect-ratio: 16/10; overflow: hidden; background: #f3f4f6;
+}
+.event-card-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 300ms ease;
+}
+.event-card:hover .event-card-image img { transform: scale(1.03); }
+.event-card-badges {
+  position: absolute; top: var(--space-3); left: var(--space-3);
+  display: flex; gap: var(--space-1);
+}
+.event-bookmark {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.9); border-radius: 50%;
+  color: var(--color-text-secondary); transition: all var(--transition-fast);
+}
+.event-bookmark:hover { background: white; color: var(--color-primary); }
+.event-bookmark.bookmarked { color: var(--color-primary); background: white; }
+
+.event-card-content { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+
+.event-card-title-link { text-decoration: none; color: inherit; }
+.event-card-title {
+  font-size: var(--font-size-base); font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary); line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.event-card-meta {
+  display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
+}
+.event-meta-item {
+  display: flex; align-items: center; gap: 4px;
+  font-size: var(--font-size-sm); color: var(--color-text-secondary);
+}
+
+.event-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: var(--space-2); padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.event-card-price { display: flex; align-items: baseline; gap: 4px; }
+.price-label { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.price-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--color-text-primary); }
+.price-free { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); color: var(--color-success); }
+
+.event-card-info { display: flex; align-items: center; gap: var(--space-3); }
+.event-rating {
+  display: flex; align-items: center; gap: 3px;
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);
+}
+.event-seats { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.event-seats.sold-out { color: var(--color-danger); font-weight: var(--font-weight-medium); }
+
+/* Compact variant */
+.event-card-compact .event-card-image { aspect-ratio: 16/9; }
+.event-card-compact .event-card-content { padding: var(--space-3); }
+.event-card-compact .event-card-title { font-size: var(--font-size-sm); }

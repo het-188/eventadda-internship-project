@@ -1,0 +1,19 @@
+.toast {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+  animation: slideInRight var(--transition-base) ease;
+  min-width: 280px; max-width: 400px;
+}
+.toast-message { flex: 1; font-size: var(--font-size-sm); color: var(--color-text-primary); }
+.toast-close { display: flex; padding: 4px; border-radius: 4px; color: var(--color-text-muted); }
+.toast-close:hover { background: var(--color-bg); }
+.toast-success { border-left: 3px solid var(--color-success); }
+.toast-success svg:first-child { color: var(--color-success); }
+.toast-error { border-left: 3px solid var(--color-danger); }
+.toast-error svg:first-child { color: var(--color-danger); }
+.toast-warning { border-left: 3px solid var(--color-warning); }
+.toast-warning svg:first-child { color: var(--color-warning); }
+.toast-info { border-left: 3px solid var(--color-primary); }
+.toast-info svg:first-child { color: var(--color-primary); }
