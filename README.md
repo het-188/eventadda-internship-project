@@ -49,31 +49,6 @@ src/
 
 ---
 
-## ⚙️ Local Development Setup
-
-To run this project locally on your machine:
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-cd YOUR-REPO
-```
-
-**2. Install dependencies**
-```bash
-npm install
-```
-
-**3. Start the development server**
-```bash
-npm run dev
-```
-
-**4. Open your browser**
-Navigate to `http://localhost:5173/` to view the application.
-
----
-
 ## 👨‍💻 About This Project
 
 This project was built as **Task 1** for an internship assignment. The primary goal was to move beyond basic HTML/CSS and demonstrate a deep understanding of modern JavaScript frameworks, component-driven architecture, and professional UI/UX design principles.
