@@ -7,7 +7,7 @@
 EventAdda is a responsive, highly-performant Single Page Application (SPA) built to demonstrate modern frontend architecture. It features a clean, minimal design system, robust global state management, and a mock API layer simulating real-world network operations.
 
 ## 🚀 Live Demo
-**[Insert your Vercel Link Here]**
+**https://eventadda.vercel.app/**
 
 ---
 
