@@ -26,6 +26,11 @@
   padding-top: var(--space-6); border-top: 1px solid #374151;
   font-size: var(--font-size-sm); color: #6B7280;
 }
+.footer-credit {
+  color: #9CA3AF;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
 .footer-social { display: flex; gap: var(--space-4); }
 .footer-social-link {
   color: #9CA3AF; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);

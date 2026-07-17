@@ -22,14 +22,12 @@ export default function Login() {
     setLoading(true);
     try {
       // Simulate API call using login from context
-      login(formData.email, formData.password);
-      setTimeout(() => {
-        addToast('Welcome back!', 'success');
-        navigate('/dashboard');
-      }, 600);
+      await login(formData.email, formData.password);
+      addToast('Welcome back!', 'success');
+      navigate('/dashboard');
     } catch (err) {
       setLoading(false);
-      addToast('Invalid credentials', 'error');
+      addToast(err.message || 'Invalid credentials', 'error');
     }
   };
 

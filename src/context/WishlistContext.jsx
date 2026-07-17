@@ -1,19 +1,31 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { WISHLIST_IDS } from '../constants/mockData';
+import { useAuth } from './AuthContext';
 
 const WishlistContext = createContext();
 
 export function WishlistProvider({ children }) {
-  const [wishlist, setWishlist] = useState(() => {
-    const saved = localStorage.getItem('eventadda_wishlist');
-    return saved ? JSON.parse(saved) : WISHLIST_IDS;
-  });
+  const { user } = useAuth();
+  const [wishlist, setWishlist] = useState([]);
 
+  // Load user-specific wishlist when user changes
   useEffect(() => {
-    localStorage.setItem('eventadda_wishlist', JSON.stringify(wishlist));
-  }, [wishlist]);
+    if (user && user.email) {
+      const saved = localStorage.getItem(`eventadda_wishlist_${user.email.toLowerCase()}`);
+      setWishlist(saved ? JSON.parse(saved) : []);
+    } else {
+      setWishlist([]);
+    }
+  }, [user]);
+
+  // Save user-specific wishlist when it changes
+  useEffect(() => {
+    if (user && user.email) {
+      localStorage.setItem(`eventadda_wishlist_${user.email.toLowerCase()}`, JSON.stringify(wishlist));
+    }
+  }, [wishlist, user]);
 
   const toggleWishlist = (eventId) => {
+    if (!user) return;
     setWishlist(prev => 
       prev.includes(eventId) ? prev.filter(id => id !== eventId) : [...prev, eventId]
     );

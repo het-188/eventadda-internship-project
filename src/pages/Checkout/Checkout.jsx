@@ -7,6 +7,7 @@ import Button from '../../components/Button/Button';
 import Input from '../../components/Input/Input';
 import { formatCurrency } from '../../utils';
 import { PAYMENT_METHODS } from '../../constants';
+import { api } from '../../services/api';
 import './Checkout.css';
 
 const pmIcons = { card: CreditCard, upi: Smartphone, netbanking: Building2, wallet: Wallet };
@@ -32,11 +33,26 @@ export default function Checkout() {
     else if (promoInput) addToast('Invalid promo code', 'error');
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!billing.name || !billing.email) { addToast('Please fill in billing details', 'error'); return; }
     if (!agreed) { addToast('Please agree to the terms', 'error'); return; }
     setProcessing(true);
-    setTimeout(() => { setProcessing(false); navigate('/booking/success'); }, 1500);
+    try {
+      await api.createBooking({
+        eventId: selectedEvent.id,
+        eventTitle: selectedEvent.title,
+        date: selectedEvent.date,
+        seats: selectedSeats,
+        ticketType: ticketType?.name || 'General',
+        quantity: selectedSeats.length,
+        amount: total,
+      });
+      setProcessing(false);
+      navigate('/booking/success');
+    } catch (err) {
+      setProcessing(false);
+      addToast(err.message || 'Booking failed. Please try again.', 'error');
+    }
   };
 
   if (!selectedEvent) {

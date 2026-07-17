@@ -53,17 +53,25 @@ export const api = {
 
   async getBookings() {
     await delay();
-    return [...BOOKINGS];
+    const sessionUser = localStorage.getItem('session_user');
+    if (!sessionUser) return [];
+    const email = JSON.parse(sessionUser).email.toLowerCase();
+    return JSON.parse(localStorage.getItem(`bookings_${email}`) || '[]');
   },
 
   async getProfile() {
     await delay(200);
-    return { ...USER_PROFILE };
+    const sessionUser = localStorage.getItem('session_user');
+    return sessionUser ? JSON.parse(sessionUser) : null;
   },
 
   async getWishlist() {
     await delay(300);
-    return EVENTS.filter(e => WISHLIST_IDS.includes(e.id));
+    const sessionUser = localStorage.getItem('session_user');
+    if (!sessionUser) return [];
+    const email = JSON.parse(sessionUser).email.toLowerCase();
+    const wishlistIds = JSON.parse(localStorage.getItem(`eventadda_wishlist_${email}`) || '[]');
+    return EVENTS.filter(e => wishlistIds.includes(e.id));
   },
 
   async getTestimonials() {
@@ -85,22 +93,84 @@ export const api = {
 
   async createBooking(data) {
     await delay(800);
-    return { success: true, bookingId: `BK-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 999) + 1).padStart(3, '0')}` };
+    const sessionUser = localStorage.getItem('session_user');
+    if (!sessionUser) {
+      throw new Error('User not logged in');
+    }
+    const email = JSON.parse(sessionUser).email.toLowerCase();
+    
+    // Generate Booking ID
+    const bookingId = `BK-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 999) + 1).padStart(3, '0')}`;
+    
+    const newBooking = {
+      id: bookingId,
+      eventId: data.eventId,
+      eventTitle: data.eventTitle,
+      date: data.date,
+      seats: data.seats,
+      ticketType: data.ticketType,
+      quantity: data.quantity,
+      amount: data.amount,
+      status: 'confirmed',
+      bookedAt: new Date().toISOString()
+    };
+    
+    const userBookings = JSON.parse(localStorage.getItem(`bookings_${email}`) || '[]');
+    userBookings.unshift(newBooking); // Add new booking to front
+    localStorage.setItem(`bookings_${email}`, JSON.stringify(userBookings));
+    
+    return { success: true, bookingId };
   },
 
   async login(email, password) {
     await delay(500);
-    if (email && password) return { success: true, user: USER_PROFILE };
+    const registeredUsers = JSON.parse(localStorage.getItem('registered_users') || '[]');
+    const matchedUser = registeredUsers.find(
+      u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+    );
+    if (matchedUser) {
+      const userSession = { ...matchedUser };
+      delete userSession.password;
+      return { success: true, user: userSession };
+    }
     return { success: false, error: 'Invalid credentials' };
   },
 
   async register(data) {
     await delay(500);
-    return { success: true, user: { ...USER_PROFILE, ...data } };
+    const registeredUsers = JSON.parse(localStorage.getItem('registered_users') || '[]');
+    if (registeredUsers.some(u => u.email.toLowerCase() === data.email.toLowerCase())) {
+      throw new Error('Email is already registered');
+    }
+    const newUser = {
+      name: data.name,
+      email: data.email,
+      password: data.password,
+      phone: data.phone || '',
+      city: data.city || 'Mumbai',
+      joinDate: new Date().toISOString().split('T')[0]
+    };
+    registeredUsers.push(newUser);
+    localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
+    return { success: true, user: newUser };
   },
 
   async getDashboardStats() {
     await delay(300);
-    return { totalBookings: BOOKINGS.length, upcoming: BOOKINGS.filter(b => b.status === 'confirmed').length, cancelled: BOOKINGS.filter(b => b.status === 'cancelled').length, wishlist: WISHLIST_IDS.length, rewards: 240 };
+    const sessionUser = localStorage.getItem('session_user');
+    if (!sessionUser) {
+      return { totalBookings: 0, upcoming: 0, cancelled: 0, wishlist: 0, rewards: 0 };
+    }
+    const email = JSON.parse(sessionUser).email.toLowerCase();
+    const userBookings = JSON.parse(localStorage.getItem(`bookings_${email}`) || '[]');
+    const userWishlist = JSON.parse(localStorage.getItem(`eventadda_wishlist_${email}`) || '[]');
+    
+    return {
+      totalBookings: userBookings.length,
+      upcoming: userBookings.filter(b => b.status === 'confirmed').length,
+      cancelled: userBookings.filter(b => b.status === 'cancelled').length,
+      wishlist: userWishlist.length,
+      rewards: userBookings.length * 20 // 20 points per booking
+    };
   },
 };

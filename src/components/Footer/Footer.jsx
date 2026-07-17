@@ -36,6 +36,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <p>&copy; {new Date().getFullYear()} EventAdda. All rights reserved.</p>
+          <p className="footer-credit">Designed &amp; Developed by Het Bakori</p>
           <div className="footer-social">
             <a href="#" aria-label="Twitter" className="footer-social-link">X</a>
             <a href="#" aria-label="Instagram" className="footer-social-link">IG</a>

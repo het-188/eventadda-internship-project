@@ -28,11 +28,11 @@ export default function Register() {
     try {
       await api.register(formData);
       addToast('Registration successful!', 'success');
-      login(formData.email, formData.password);
-      setTimeout(() => navigate('/dashboard'), 600);
+      await login(formData.email, formData.password);
+      navigate('/dashboard');
     } catch (err) {
       setLoading(false);
-      addToast('Registration failed', 'error');
+      addToast(err.message || 'Registration failed', 'error');
     }
   };
 
